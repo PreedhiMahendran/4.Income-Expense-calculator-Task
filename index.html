@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="https://thumbs.dreamstime.com/b/calculator-receipt-icon-representing-finance-accounting-budget-calculation-concept-calculator-receipt-icon-representing-397790098.jpg" type="image/x-icon">
+  <title>Income Expense Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Righteous&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rowdies:wght@300;400;700&family=Saira:ital,wght@0,100..900;1,100..900&family=Shadows+Into+Light&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-20">
+  <div class="relative group">
+    <div
+      class="absolute -inset-0.5 rounded-lg blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt">
+    </div>
+    <div class="relative w-full max-w-2xl bg-blue-50 rounded-lg p-6">
+      <header class="text-center font-serif mb-8">
+        <h1 class="text-3xl text-red-500 font-bold p-6 mb-4">Income & Expense Calculator</h1>
+        <div class="flex flex-col sm:flex-row justify-space-between space-y-2 sm:space-y-0 sm:space-x-4">
+          <div id="totalIncome" class="flex-1 text-blue-700 border  p-4 rounded-lg">Total Income: ₹0</div>
+          <div id="totalExpense" class="flex-1  text-blue-700 border   p-4 rounded-lg">Total Expense: ₹0</div>
+          <div id="netBalance" class="flex-1  text-blue-700 border  p-4 rounded-lg">Net Balance: ₹0</div>
+        </div>
+      </header>
+
+      <section class="mb-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-4 mb-4">
+          <input type="text" id="description" placeholder="Description" class="col-span-2 p-2 border rounded-lg" />
+          <input type="number" id="amount" placeholder="Amount" class="p-2 border  rounded-lg  " />
+        </div>
+        <div class="flex space-x-4 mb-4">
+          <select id="entryType" class="p-2  rounded-lg">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button id="addBtn" class="border hover:text-black px-4 py-2 rounded hover:bg-blue-500 transition">Add
+            Entry</button>
+          <button id="resetBtn"
+            class=" px-4 py-2 rounded-lg hover:bg-gray-400 transition">Reset</button>
+        </div>
+      </section>
+
+      <section class="mb-6">
+        <div class="mb-4 text-lg  font-medium">Filter Entries:</div>
+        <div class="flex space-x-4 ">
+          <label class="flex items-center space-x-1">
+            <input type="radio" name="filter" value="all" checked class="form-radio" />
+            <span>All</span>
+          </label>
+          <label class="flex items-center space-x-1">
+            <input type="radio" name="filter" value="income" class="form-radio" />
+            <span>Income</span>
+          </label>
+          <label class="flex items-center space-x-1">
+            <input type="radio" name="filter" value="expense" class="form-radio" />
+            <span>Expense</span>
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <ul id="entryList" class="space-y-2"></ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </div>
+</body>
+
+</html>
